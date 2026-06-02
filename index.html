@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Struggling with chronic migraines, vertigo, or neck pain? Boston Specific Chiropractic specializes in precise, gentle, cracking-free upper cervical correction. Book your appointment today.">
+  <title>Boston Specific Chiropractic | Corrective Upper Cervical Specialists</title>
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Favicon Mock -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%230a1c36%22/><text x=%2250%22 y=%2257%22 font-size=%2222%22 font-family=%22Outfit%22 font-weight=%22700%22 fill=%22%2350967a%22 text-anchor=%22middle%22>BSC</text></svg>">
+</head>
+<body>
+
+  <!-- ==========================================
+       Header & Navigation Bar
+       ========================================== -->
+  <header class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">BSC</div>
+        <div class="nav-logo-text">
+          <h3 style="font-size: 1.15rem; margin: 0; line-height: 1.1;">Boston Specific</h3>
+          <span style="font-size: 0.75rem; color: var(--secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; display: block;">Chiropractic</span>
+        </div>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#science">The Science</a></li>
+          <li><a href="#body-map">Symptom Map</a></li>
+          <li><a href="#spinal-quiz">Spinal Quiz</a></li>
+          <li><a href="#doctors">Our Doctors</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><button class="btn btn-secondary" onclick="openBookingModal()" id="nav-booking-btn" style="padding: 0.55rem 1.2rem; font-size: 0.95rem;">Book Appointment</button></li>
+        </ul>
+      </nav>
+      
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       Hero Section
+       ========================================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">Upper Cervical Specialists</div>
+        <h1 class="hero-title">Real Relief Starts at the Gateway of <span>Your Spine.</span></h1>
+        <p>Frustrated by chronic migraines, debilitating vertigo, or neck tension that treatments can't fix? We specialize in a precise, gentle upper cervical correction targeting the root neurological cause—with <strong>no neck popping or cracking.</strong></p>
+        
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openBookingModal()" id="hero-primary-cta">Schedule Your Spinal Assessment</button>
+          <a href="#spinal-quiz" class="btn btn-secondary">Take 60-Sec Spinal Quiz</a>
+        </div>
+        
+        <div class="hero-trust">
+          <div class="trust-item">
+            <div class="trust-stars">★★★★★</div>
+            <div class="trust-text">
+              <strong style="display: block;">4.8 Google Rating</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">42 verified reviews</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-stars" style="color: var(--secondary);">✓✓✓</div>
+            <div class="trust-text">
+              <strong style="display: block;">In-Network Provider</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Hassle-free coverage check</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-media">
+        <!-- Floating Badges for visual premium feel -->
+        <div class="floating-badge badge-left">
+          <div class="badge-icon">✓</div>
+          <div>
+            <span class="badge-title">Zero Cracking</span>
+            <span class="badge-desc">Gentle instrument adjustments</span>
+          </div>
+        </div>
+        
+        <div class="floating-badge badge-right">
+          <div class="badge-icon" style="background-color: var(--secondary-light);">⊕</div>
+          <div>
+            <span class="badge-title">Scientific Mapping</span>
+            <span class="badge-desc">Precision digital imaging</span>
+          </div>
+        </div>
+        
+        <div class="media-wrapper">
+          <div class="media-mock-video">
+            <div class="video-waves">
+              <div class="wave"></div>
+              <div class="wave"></div>
+              <div class="wave"></div>
+            </div>
+            <div class="video-overlay-text">
+              <button class="video-play-btn" onclick="openVideoModal()" id="hero-play-video-btn" aria-label="Play Video">▶</button>
+              <h4 style="font-size: 1.1rem; font-weight: 600;">Watch The Upper Cervical Difference</h4>
+              <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7);">Click to see how our gentle process works (1:15 min)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Social Proof & Testimonials Section
+       ========================================== -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="text-center">
+        <h2>Life-Changing Relief: Real Stories</h2>
+        <p>See how correcting structural neck shifts has helped patients reclaim their health when other medical treatments fell short.</p>
+      </div>
+      
+      <!-- Filter Tabs to show high relevance -->
+      <div class="filter-tabs" id="reviews-tabs">
+        <button class="filter-btn active" data-category="all">All Recoveries</button>
+        <button class="filter-btn" data-category="migraines">Migraines & Headaches</button>
+        <button class="filter-btn" data-category="vertigo">Vertigo & Dizziness</button>
+        <button class="filter-btn" data-category="neck-pain">Neck & Shoulder Pain</button>
+      </div>
+      
+      <div class="reviews-grid" id="reviews-grid">
+        <!-- Review 1 (Migraines) -->
+        <div class="review-card" data-category="migraines">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I suffered from ocular migraines weekly for over 8 years. I saw neurologists, took prescription medications, and tried massage, but nothing lasted. After Dr. Bill did my initial atlas correction, the pressure in my head immediately went away. I haven't had a single migraine in 6 months."</p>
+          <div class="review-author">
+            <div class="author-avatar">MC</div>
+            <div class="author-info">
+              <h4>Meredith C.</h4>
+              <span class="author-condition">Ocular Migraines (8 Years)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 2 (Vertigo) -->
+        <div class="review-card" data-category="vertigo">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I woke up one day with severe room-spinning vertigo. I could barely walk without falling over. After finding Boston Specific Chiropractic, Dr. Andrew showed me my neck X-ray misalignment. The gentle adjustments cured my vertigo within three sessions. Truly a miracle!"</p>
+          <div class="review-author">
+            <div class="author-avatar">JH</div>
+            <div class="author-info">
+              <h4>James H.</h4>
+              <span class="author-condition">Severe Vertigo</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 3 (Neck Pain) -->
+        <div class="review-card" data-category="neck-pain">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"After a whiplash car accident, my neck and shoulders were constantly stiff, causing daily tension headaches. Dr. Shelly's Upper Cervical adjustments are so gentle—no neck twisting at all—but the results are incredible. My range of motion is fully back, pain-free."</p>
+          <div class="review-author">
+            <div class="author-avatar">AL</div>
+            <div class="author-info">
+              <h4>Amanda L.</h4>
+              <span class="author-condition">Neck Stiffness & Whiplash</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 4 (Migraines & Vertigo) -->
+        <div class="review-card" data-category="migraines">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The combination of migraines and brain fog made it hard to work. Traditional adjustments made me nervous because of the cracking sound. Upper Cervical care here was so calming and scientific. I feel completely focused, and the chronic headaches are completely gone."</p>
+          <div class="review-author">
+            <div class="author-avatar">RK</div>
+            <div class="author-info">
+              <h4>Robert K.</h4>
+              <span class="author-condition">Migraines & Fog</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       The Science & Educational Section
+       ========================================== -->
+  <section class="uc-section" id="science">
+    <div class="container uc-grid">
+      <div class="uc-illustration">
+        <h3 style="text-align: center; font-size: 1.4rem;">The Neural Gateway: Atlas & Axis Connection</h3>
+        <p style="text-align: center; font-size: 0.95rem; margin-top: -1rem;">A tiny 2-millimeter shift in the top neck vertebrae compresses the brainstem, interrupting critical blood flow and nerve signals.</p>
+        
+        <!-- Interactive Anatomy Visualizer -->
+        <div class="uc-diagram-container">
+          <svg viewBox="0 0 200 240" class="anatomy-svg" style="width: 100%; height: auto;">
+            <!-- Base Spine Silhouette -->
+            <path d="M70,240 C70,210 75,200 80,180 C85,160 85,140 80,120 C75,100 85,70 100,50 C115,70 125,100 120,120 C115,140 115,160 120,180 C125,200 130,210 130,240 Z" fill="#e1e8f0" stroke="#b8c8d9" stroke-width="2"/>
+            
+            <!-- Brainstem Schematic -->
+            <path d="M90,40 C90,60 92,100 95,130 L105,130 C108,100 110,60 110,40 Z" fill="#fc612a" opacity="0.8"/>
+            <path d="M80,20 C80,40 85,50 100,50 C115,50 120,40 120,20 C120,10 110,5 100,5 C90,5 80,10 80,20 Z" fill="#d1e0d7" stroke="#50967a" stroke-width="2"/>
+            <text x="100" y="30" font-size="9" font-family="Outfit" font-weight="700" fill="#0a1c36" text-anchor="middle">BRAINSTEM</text>
+            
+            <!-- Atlas Vertebra C1 -->
+            <g id="atlas-vertebra" style="cursor: pointer;">
+              <rect x="75" y="65" width="50" height="16" rx="6" fill="#0a1c36" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="100" y="76" font-size="8" font-family="Outfit" font-weight="700" fill="#ffffff" text-anchor="middle">ATLAS (C1)</text>
+              <line x1="60" y1="73" x2="75" y2="73" stroke="#fc612a" stroke-width="2"/>
+              <circle cx="60" cy="73" r="4" fill="#fc612a"/>
+            </g>
+            
+            <!-- Axis Vertebra C2 -->
+            <g id="axis-vertebra" style="cursor: pointer;">
+              <rect x="70" y="86" width="60" height="18" rx="6" fill="#50967a" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="100" y="98" font-size="8" font-family="Outfit" font-weight="700" fill="#ffffff" text-anchor="middle">AXIS (C2)</text>
+            </g>
+            
+            <!-- Other Vertebrae -->
+            <rect x="72" y="109" width="56" height="14" rx="4" fill="#cbd5e1"/>
+            <rect x="73" y="128" width="54" height="14" rx="4" fill="#cbd5e1"/>
+            <rect x="74" y="147" width="52" height="14" rx="4" fill="#cbd5e1"/>
+            
+            <!-- Misalignment Indicator (Pulsing node) -->
+            <div class="pulse-node" style="top: 73px; left: 45px;" title="C1 Misalignment Area"></div>
+          </svg>
+        </div>
+        
+        <div class="uc-badge">
+          <p>Click on the vertebrae to see how we restore alignment.</p>
+        </div>
+      </div>
+      
+      <div class="uc-content">
+        <h2>Why Upper Cervical Care is Different</h2>
+        <p style="margin-bottom: 2rem;">Traditional chiropractic treatment uses manual rotational manipulations to pop and click the entire spine for short-term relief. Upper Cervical care is a highly specialized neurology-focused discipline designed for long-term recovery.</p>
+        
+        <div class="comparison-table">
+          <div class="comparison-header">
+            <div>Traditional Chiropractic</div>
+            <div>Boston Specific Care</div>
+          </div>
+          
+          <div class="comparison-row">
+            <div class="comparison-cell chiro-traditional">
+              <p>✘ Manual twisting and cracking sounds that cause patient anxiety.</p>
+            </div>
+            <div class="comparison-cell chiro-specific">
+              <p>✔ Precise, instrument-guided adjustment (No neck cracking).</p>
+            </div>
+          </div>
+          
+          <div class="comparison-row">
+            <div class="comparison-cell chiro-traditional">
+              <p>✘ Focuses on relieving localized joint stiffness temporarily.</p>
+            </div>
+            <div class="comparison-cell chiro-specific">
+              <p>✔ Corrects brainstem nerve pressure, relieving systemic neurological pain.</p>
+            </div>
+          </div>
+          
+          <div class="comparison-row">
+            <div class="comparison-cell chiro-traditional">
+              <p>✘ Frequent weekly manipulations required indefinitely.</p>
+            </div>
+            <div class="comparison-cell chiro-specific">
+              <p>✔ Scientific digital mapping ensures adjustments hold, meaning fewer visits.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Interactive "Where Does It Hurt?" Body Map
+       ========================================== -->
+  <section class="bodymap-section" id="body-map">
+    <div class="container">
+      <div class="text-center">
+        <h2>Is Your Spine the Root Cause?</h2>
+        <p>The upper neck holds the gateway to your nervous system. Select a symptom node on the body map below to see the anatomical connection between spinal displacement and your pain.</p>
+      </div>
+      
+      <div class="bodymap-container">
+        <!-- Interactive SVG Outline -->
+        <div class="bodymap-visual">
+          <svg viewBox="0 0 320 380" class="bodymap-svg" id="interactive-body-svg">
+            <!-- Shadow Background -->
+            <path d="M160,20 C190,20 210,40 210,70 C210,95 200,105 195,115 C190,125 220,135 240,150 C260,165 270,185 270,220 C270,240 260,280 250,370 C250,375 245,380 240,380 L80,380 C75,380 70,375 70,370 C60,280 50,240 50,220 C50,185 60,165 80,150 C100,135 130,125 125,115 C120,105 110,95 110,70 C110,40 130,20 160,20 Z" fill="#eaeff5" stroke="#cbd5e1" stroke-width="2"/>
+            
+            <!-- Brainstem outline inside Head -->
+            <path d="M150,80 C150,95 152,110 155,120 L165,120 C168,110 170,95 170,80 Z" fill="#fc612a" opacity="0.3" id="svg-brainstem"/>
+            
+            <!-- Spinal Cord inside neck/back -->
+            <line x1="160" y1="120" x2="160" y2="380" stroke="#50967a" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+            
+            <!-- Interactive Node Circles (Head, Neck, Jaw, Shoulder) -->
+            <!-- C1/Head Node -->
+            <circle cx="160" cy="95" r="10" class="map-node active" data-target="info-migraines" id="node-migraine"/>
+            <text x="160" y="98" font-size="8" font-family="Outfit" font-weight="700" fill="#ffffff" text-anchor="middle" style="pointer-events: none;">1</text>
+            
+            <!-- C2/Ear Node -->
+            <circle cx="178" cy="112" r="10" class="map-node" data-target="info-vertigo" id="node-vertigo"/>
+            <text x="178" y="115" font-size="8" font-family="Outfit" font-weight="700" fill="#ffffff" text-anchor="middle" style="pointer-events: none;">2</text>
+            
+            <!-- C3/Jaw Node -->
+            <circle cx="140" cy="115" r="10" class="map-node" data-target="info-jaw" id="node-jaw"/>
+            <text x="140" y="118" font-size="8" font-family="Outfit" font-weight="700" fill="#ffffff" text-anchor="middle" style="pointer-events: none;">3</text>
+            
+            <!-- C5/Shoulder Node -->
+            <circle cx="120" cy="165" r="10" class="map-node" data-target="info-shoulder" id="node-shoulder"/>
+            <text x="120" y="168" font-size="8" font-family="Outfit" font-weight="700" fill="#ffffff" text-anchor="middle" style="pointer-events: none;">4</text>
+            
+            <!-- Labels -->
+            <text x="210" y="98" font-size="10" font-family="Outfit" font-weight="600" fill="#0a1c36">Migraines & Headaches</text>
+            <text x="228" y="128" font-size="10" font-family="Outfit" font-weight="600" fill="#0a1c36">Vertigo & Dizziness</text>
+            <text x="75" y="118" font-size="10" font-family="Outfit" font-weight="600" fill="#0a1c36">TMJ / Jaw</text>
+            <text x="50" y="168" font-size="10" font-family="Outfit" font-weight="600" fill="#0a1c36">Shoulder Pain</text>
+          </svg>
+        </div>
+        
+        <!-- Interactive Information Card -->
+        <div class="bodymap-info" id="bodymap-info-panel">
+          <!-- Placeholder View -->
+          <div class="bodymap-info-placeholder" id="info-placeholder">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <h3>Interactive Symptom Reader</h3>
+            <p>Select any numbered symptom node on the left anatomy map to view how structural misalignment blocks communication to that region.</p>
+          </div>
+          
+          <!-- Detail View: Migraines -->
+          <div class="bodymap-detail active" id="info-migraines">
+            <span class="symptom-tag">Node 1: Upper Cervical C1 (Atlas)</span>
+            <h3>Migraines & Cluster Headaches</h3>
+            <p>The Atlas (C1) sits directly adjacent to the vertebral arteries and the base of the brainstem. When misaligned even slightly, it constricts blood supply to the brain and creates mechanical tension on the dura mater (the brain's protective sheath), triggering chronic vascular migraines.</p>
+            <div class="bodymap-detail-grid">
+              <div class="detail-point">
+                <h4>Nerve pathway</h4>
+                <p>Vertebrobasilar arterial supply</p>
+              </div>
+              <div class="detail-point">
+                <h4>Clinical Indicator</h4>
+                <p>One-sided throbbing, aura, lights sensitivity</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Detail View: Vertigo -->
+          <div class="bodymap-detail" id="info-vertigo">
+            <span class="symptom-tag">Node 2: Upper Cervical C2 (Axis)</span>
+            <h3>Vertigo, Balance & Tinnitus</h3>
+            <p>The second cervical vertebra (Axis) houses rich proprioceptive neural pathways that report position sensors to the cerebellum. Displacement here confuses inner-ear coordination, leading to chronic room-spinning sensations, equilibrium loss, and phantom ringing (tinnitus).</p>
+            <div class="bodymap-detail-grid">
+              <div class="detail-point">
+                <h4>Nerve pathway</h4>
+                <p>Vestibulocochlear nerve (CN VIII) tracts</p>
+              </div>
+              <div class="detail-point">
+                <h4>Clinical Indicator</h4>
+                <p>Motion sickness, loss of balance, pressure in ears</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Detail View: TMJ / Jaw -->
+          <div class="bodymap-detail" id="info-jaw">
+            <span class="symptom-tag">Node 3: Upper Cervical C3 Connection</span>
+            <h3>TMJ Tension & Jaw Clicking</h3>
+            <p>C3 nerve roots coordinate muscular control for the throat and jaw region. If the upper spine is rotated, muscles compensating for the head tilt pull unilaterally on the temporomandibular joint, resulting in clicking, lockjaw, and facial nerve pain.</p>
+            <div class="bodymap-detail-grid">
+              <div class="detail-point">
+                <h4>Nerve pathway</h4>
+                <p>Trigeminal nerve reflex pathways</p>
+              </div>
+              <div class="detail-point">
+                <h4>Clinical Indicator</h4>
+                <p>Grinding teeth, clicking sound when chewing</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Detail View: Shoulder Pain -->
+          <div class="bodymap-detail" id="info-shoulder">
+            <span class="symptom-tag">Node 4: Lower Cervical C5/C6</span>
+            <h3>Shoulder Straining & Arm Numbness</h3>
+            <p>Lower cervical nerve roots merge to form the brachial plexus, supplying the arm, hands, and shoulder blades. Compensation for a misaligned head tilt causes one shoulder to pull higher, compressing these exit nerves and causing shooting pain or finger numbness.</p>
+            <div class="bodymap-detail-grid">
+              <div class="detail-point">
+                <h4>Nerve pathway</h4>
+                <p>Brachial Plexus network</p>
+              </div>
+              <div class="detail-point">
+                <h4>Clinical Indicator</h4>
+                <p>Tingling fingers, dull ache in shoulder blades</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       The 60-Second Spinal Health Quiz
+       ========================================== -->
+  <section class="quiz-section" id="spinal-quiz">
+    <div class="container">
+      <div class="text-center">
+        <h2>Could Your Neck Be Out of Alignment?</h2>
+        <p>Take our rapid clinical questionnaire to calculate your Spinal stress level and find out if upper cervical correction could help.</p>
+      </div>
+      
+      <div class="quiz-wrapper">
+        <div class="quiz-progress-container">
+          <div class="quiz-progress-labels">
+            <span>Assessment Progress</span>
+            <span id="quiz-step-indicator">Question 1 of 4</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+        
+        <!-- Step 1 -->
+        <div class="quiz-step active" data-step="1">
+          <h3>1. How frequently do you experience headaches or migraines?</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" data-value="3">
+              <div class="quiz-option-circle"></div>
+              <span>Severely (Multiple times per week, disrupting work/life)</span>
+            </div>
+            <div class="quiz-option" data-value="2">
+              <div class="quiz-option-circle"></div>
+              <span>Moderately (1-2 times per month, manageable with pills)</span>
+            </div>
+            <div class="quiz-option" data-value="0">
+              <div class="quiz-option-circle"></div>
+              <span>Rarely or Never</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="quiz-step" data-step="2">
+          <h3>2. Do you struggle with dizziness, vertigo, or balance issues?</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" data-value="3">
+              <div class="quiz-option-circle"></div>
+              <span>Yes, frequent balance loss or room spinning</span>
+            </div>
+            <div class="quiz-option" data-value="1">
+              <div class="quiz-option-circle"></div>
+              <span>Occasionally (Only when standing up quickly)</span>
+            </div>
+            <div class="quiz-option" data-value="0">
+              <div class="quiz-option-circle"></div>
+              <span>No, my balance is perfectly stable</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="quiz-step" data-step="3">
+          <h3>3. Have you ever experienced a concussion, whiplash, or car accident?</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" data-value="4">
+              <div class="quiz-option-circle"></div>
+              <span>Yes, diagnosed whiplash/concussion or impact injury</span>
+            </div>
+            <div class="quiz-option" data-value="2">
+              <div class="quiz-option-circle"></div>
+              <span>Minor neck strain from sports or slips</span>
+            </div>
+            <div class="quiz-option" data-value="0">
+              <div class="quiz-option-circle"></div>
+              <span>No, no significant impacts or accidents</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="quiz-step" data-step="4">
+          <h3>4. Does your neck feel stiff or restricted when turning your head?</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" data-value="2">
+              <div class="quiz-option-circle"></div>
+              <span>Yes, turning left or right feels heavily restricted</span>
+            </div>
+            <div class="quiz-option" data-value="1">
+              <div class="quiz-option-circle"></div>
+              <span>Occasional tightness at the end of the day</span>
+            </div>
+            <div class="quiz-option" data-value="0">
+              <div class="quiz-option-circle"></div>
+              <span>No, full tension-free range of motion</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 5 (Lead Capture Form) -->
+        <div class="quiz-step" data-step="5">
+          <h3>Calculate Your Spinal Stress Score</h3>
+          <p style="text-align: center; margin-bottom: 2rem;">Enter your contact info below to immediately unlock your alignment diagnostic score and schedule a complimentary review.</p>
+          
+          <form class="quiz-lead-form" id="quiz-lead-form" onsubmit="handleQuizSubmit(event)">
+            <div class="form-group">
+              <label for="quiz-name">Your Full Name</label>
+              <input type="text" id="quiz-name" class="form-input" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="quiz-email">Email Address</label>
+              <input type="email" id="quiz-email" class="form-input" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="quiz-phone">Phone Number</label>
+              <input type="tel" id="quiz-phone" class="form-input" placeholder="(617) 555-0100" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">View Diagnostic Report</button>
+          </form>
+        </div>
+        
+        <!-- Step 6 (Quiz Result) -->
+        <div class="quiz-step" data-step="6">
+          <div class="quiz-result-card">
+            <div class="result-meter-container">
+              <svg width="200" height="200" class="result-meter-svg">
+                <circle cx="100" cy="100" r="70" class="meter-bg"/>
+                <circle cx="100" cy="100" r="70" class="meter-fill" id="meter-circle-fill"/>
+              </svg>
+              <div class="meter-text-overlay">
+                <span class="meter-percentage" id="score-percentage-val">0%</span>
+                <span class="meter-label">Stress Level</span>
+              </div>
+            </div>
+            
+            <h3 id="result-status-title" style="margin-bottom: 0.5rem;">Significant Misalignment Risk</h3>
+            <p id="result-description" style="max-width: 580px; margin-bottom: 1.5rem;">Your answers indicate a high likelihood of C1/C2 displacement, commonly triggered by previous impact injuries. A structural restoration plan is highly recommended.</p>
+            
+            <button class="btn btn-primary" onclick="openBookingModal()" id="quiz-book-btn">Book New Patient Assessment for $79</button>
+          </div>
+        </div>
+        
+        <!-- Navigation Buttons (Hidden on lead/results steps) -->
+        <div class="quiz-nav" id="quiz-nav">
+          <button class="btn btn-secondary" id="quiz-prev-btn" style="visibility: hidden;">Previous</button>
+          <button class="btn btn-primary" id="quiz-next-btn">Next Step</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Meet the Doctors Section
+       ========================================== -->
+  <section class="doctors-section" id="doctors">
+    <div class="container">
+      <div class="text-center">
+        <h2>Boston's Trusted Upper Cervical Team</h2>
+        <p>Our specialists have dedicated decades of clinical training to gentle corrective chiropractic care, helping patients avoid pain medications and neck surgeries.</p>
+      </div>
+      
+      <div class="doctors-grid">
+        <!-- Dr. Bill Trevens -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrapper">
+            <!-- Simulated medical headshot silhouette using SVG -->
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="doctor-avatar-silhouette"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Bill Trevens, DC</h3>
+            <span class="doctor-title">Co-Founder & Lead Chiropractor</span>
+            <p>A graduate of Palmer College of Chiropractic, Dr. Bill has practiced Upper Cervical care in Boston for over 20 years, focusing on migraines and structural mapping.</p>
+          </div>
+        </div>
+        
+        <!-- Dr. Shelly Trevens -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrapper">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="doctor-avatar-silhouette"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Shelly Trevens, DC</h3>
+            <span class="doctor-title">Co-Founder & Clinical Director</span>
+            <p>Specializing in family wellness and nervous system restoration, Dr. Shelly helps patients achieve recovery from fibromyalgia and post-concussion symptoms.</p>
+          </div>
+        </div>
+        
+        <!-- Dr. Andrew Welsch -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrapper">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="doctor-avatar-silhouette"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Andrew Welsch, DC</h3>
+            <span class="doctor-title">Associate Chiropractor</span>
+            <p>Dr. Andrew focuses on sports injury rehabilitation and vertigo correction, combining structural digital analysis with advanced corrective adjustment methods.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FAQ Accordion Section
+       ========================================== -->
+  <section class="faq-section" id="faqs">
+    <div class="container">
+      <div class="text-center">
+        <h2>Frequently Asked Questions</h2>
+        <p>Have questions about Upper Cervical Chiropractic? Read answers to common patient questions below.</p>
+      </div>
+      
+      <div class="faq-wrapper">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <h3>Is Upper Cervical chiropractic care safe?</h3>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>Yes. It is considered one of the safest chiropractic disciplines because it involves no manual twisting, rotating, or popping sounds. We use precise calculations from digital X-rays to administer a highly calculated, light, gentle correction directly to the C1 or C2 vertebrae. Patients feel only a mild pressure behind the ear.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <h3>How do you check for a neck misalignment?</h3>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>We use advanced 3D digital structural X-rays to calculate your head tilt and spinal shift down to the fraction of a millimeter. We also perform postural examinations, nervous system thermal scans, and bilateral weight testing to determine the exact correction angle needed.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <h3>Do you accept health insurance?</h3>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>Yes, we accept major health insurance plans (including Blue Cross Blue Shield, Harvard Pilgrim, and Tufts). During your first visit, our team will run a complimentary benefits check to confirm your exact coverage before any care is administered. You can also upload your card pre-visit using our scheduling modal.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <h3>How many visits will I need?</h3>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>Unlike traditional chiropractic which requires frequent popping adjustments, Upper Cervical corrections are engineered to hold. Since the alignment stays in place, your body heals faster, requiring far fewer office visits overall. Most patients experience relief in their first 2 to 4 visits.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Footer Section & Lead Capture
+       ========================================== -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom: 1rem;">
+          <div class="nav-logo-icon">BSC</div>
+          <h2 style="margin: 0; font-size: 1.4rem;">Boston Specific</h2>
+        </div>
+        <p>Dedicated to corrective spinal care and neurological restoration. Providing precision Upper Cervical chiropractic adjustments for migraines, neck pain, and vertigo in the greater Boston area.</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">© 2026 Boston Specific Chiropractic. All rights reserved.</p>
+      </div>
+      
+      <div>
+        <h3>Quick Navigation</h3>
+        <ul class="footer-links-list">
+          <li><a href="#reviews">Success Reviews</a></li>
+          <li><a href="#science">The Science</a></li>
+          <li><a href="#body-map">Symptom Map</a></li>
+          <li><a href="#spinal-quiz">Spinal Stress Quiz</a></li>
+          <li><a href="#doctors">Meet Our Doctors</a></li>
+          <li><a href="#faqs">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3>Clinic Location</h3>
+        <div class="footer-contact-details">
+          <div class="footer-contact-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong style="display: block;">Boston Specific Chiropractic</strong>
+              <span>120 Eastern Ave, Boston, MA 02109</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+16175550199" style="font-weight: 600; color: var(--secondary-light);">+1 617-555-0199</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:help@thebostonchiro.com">help@thebostonchiro.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <div>License: MA Chiropractic Board #CHI99211 • HIPAA Compliant Patient Portal</div>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       Modal 1: Scheduling & Insurance Scanner Portal
+       ========================================== -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeBookingModal()" aria-label="Close Modal">✕</button>
+      
+      <div class="scanner-container" id="scanner-view-container">
+        <h3 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Schedule Assessment & Verify Coverage</h3>
+        <p style="margin-bottom: 1.5rem;">Upload your health insurance card below for rapid, automated coverage scanning before booking.</p>
+        
+        <!-- Upload State -->
+        <div class="upload-area" id="modal-upload-area" onclick="triggerFileInput()">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong style="color: var(--primary);">Click or Drag Insurance Card Here</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Supports JPG, PNG, or PDF (Front/Back)</span>
+          <input type="file" id="insurance-file-input" style="display: none;" onchange="startInsuranceScan()">
+        </div>
+        
+        <!-- Scanning Progress State -->
+        <div class="scanning-view" id="modal-scanning-view">
+          <div class="scanning-card-preview">
+            <div class="scan-laser-line"></div>
+            <div class="card-skeleton">
+              <div class="skeleton-row w-80"></div>
+              <div class="skeleton-row w-50"></div>
+              <div class="skeleton-row w-60"></div>
+            </div>
+          </div>
+          
+          <div class="scan-status-text" id="scan-status-label">Extracting policy information...</div>
+          <div class="scanning-loader-bar">
+            <div class="scanning-loader-fill" id="scanning-loader-fill"></div>
+          </div>
+        </div>
+        
+        <!-- Verification Success State -->
+        <div class="success-view" id="modal-success-view">
+          <div class="success-icon-badge">✓</div>
+          <h3>Benefits Verification Confirmed</h3>
+          <p style="max-width: 400px; margin-bottom: 1rem;">We successfully scanned your card. Your plan covers <strong>80% of diagnostic structural adjustments</strong> after a standard co-pay.</p>
+          
+          <!-- Booking details block -->
+          <div style="background-color: var(--background); padding: 1.25rem; border-radius: 8px; width: 100%; border: 1px solid var(--border); text-align: left; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">
+            <div><strong>Selected Specialist:</strong> Dr. Bill Trevens, DC</div>
+            <div><strong>New Patient Offer:</strong> $79 Structural Map + First Correction</div>
+            <div><strong>Estimated Out-Of-Pocket:</strong> $15 Co-Pay</div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;" onclick="closeBookingModal()">Finalize Appointment Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Modal 2: Video Player
+       ========================================== -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="modal-card" style="max-width: 720px; padding: 1.5rem; background-color: #0c1a2d;">
+      <button class="modal-close" onclick="closeVideoModal()" aria-label="Close Video" style="color: #ffffff; top: 1rem; right: 1rem;">✕</button>
+      
+      <!-- Video Element Mock -->
+      <div style="width: 100%; aspect-ratio: 16 / 9; background-color: #000000; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#50967a" stroke-width="1.5" style="animation: pulse 2s infinite;"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        <div style="position: absolute; bottom: 2rem; color: #ffffff; text-align: center; width: 100%; font-family: var(--font-header);">
+          <strong style="display: block; font-size: 1.1rem; margin-bottom: 0.25rem;">[Playing: The C1 Vertebral Adjustment Tutorial]</strong>
+          <span style="font-size: 0.85rem; opacity: 0.7;">Demonstrating zero neck twisting / gentle mechanical adjustments.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Link -->
+  <script src="app.js"></script>
+</body>
+</html>
